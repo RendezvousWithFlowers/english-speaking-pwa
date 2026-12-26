@@ -2,7 +2,7 @@
 
 /* 离线缓存：应用外壳 + 全部静态资源。
    更新课程内容时，把 CACHE_VERSION 改大一位即可让旧缓存失效。 */
-const CACHE_VERSION = "english-speaking-pwa-v2";
+const CACHE_VERSION = "english-speaking-pwa-v3";
 
 const ASSETS = [
   "./",

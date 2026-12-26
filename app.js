@@ -406,7 +406,7 @@ function recognize(item, statusEl, btn) {
     const heard = e.results[0][0].transcript;
     const score = matchScore(item.text, heard);
     if (score >= 85) {
-      statusEl.innerHTML = `听到：“${escapeHtml(heard)}” · <span class="score-good">${score} 分，很棒！</span>`;
+      statusEl.innerHTML = `听到：“${escapeHtml(heard)}” · <span class="score-good">${score} 分，很好。</span>`;
     } else if (score >= 70) {
       statusEl.innerHTML = `听到：“${escapeHtml(heard)}” · <span class="score-good">${score} 分</span>，再读一遍会更稳。`;
     } else {
@@ -458,13 +458,13 @@ async function toggleRecord(item, cardEl, btn, statusEl) {
       cardEl.appendChild(audio);
     }
     audio.src = url;
-    btn.innerHTML = '<span class="rec-dot" aria-hidden="true"></span>录音';
+    btn.innerHTML = '<span class="rec-dot" aria-hidden="true"></span><span>录音</span>';
     statusEl.textContent = "录好了。点播放听听自己，再点「原音」对比，然后自评。";
     if (recordStream) recordStream.getTracks().forEach((t) => t.stop());
     recorder = null;
   };
   recorder.start();
-  btn.innerHTML = '<span class="rec-dot rec-dot-live" aria-hidden="true"></span>停止录音';
+  btn.innerHTML = '<span class="rec-dot rec-dot-live" aria-hidden="true"></span><span>停止录音</span>';
   statusEl.textContent = "录音中……读完这句后点「停止录音」。";
 }
 
@@ -491,18 +491,17 @@ function removeFromReviewByText(text) {
 
 /* ---------------- 界面图标（内联 SVG，离线可用） ---------------- */
 const ICONS = {
-  speaker: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-  slow: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9.5V13l2.6 1.8M9.5 3h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  speaker: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  slow: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 9.5V13l2.6 1.8M9.5 3h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 
 /* ---------------- 练习控件（核心句 & 复习本共用） ---------------- */
 function practiceControlsHtml(itemId, withRating) {
   const rating = withRating ? `
     <div class="rating-row" role="group" aria-label="自评">
-      <span class="rating-label">自评：</span>
+      <span class="rating-label">自评</span>
       <button type="button" class="rate-btn" data-action="rate" data-item="${itemId}" data-rate="again">还不行</button>
       <button type="button" class="rate-btn" data-action="rate" data-item="${itemId}" data-rate="ok">差不多</button>
       <button type="button" class="rate-btn" data-action="rate" data-item="${itemId}" data-rate="good">很熟练</button>
@@ -543,7 +542,7 @@ document.addEventListener("click", (e) => {
       statusEl.textContent = "已加入复习本，明天先复习它。";
     } else if (rate === "good") {
       removeFromReviewByText(item.text);
-      statusEl.textContent = "太好了，这句过关！";
+      statusEl.textContent = "这句过关了。";
     } else {
       statusEl.textContent = "差不多就再跟读 3 遍，读顺为止。";
     }
@@ -624,7 +623,7 @@ function renderToday() {
     const saved = state.ratings[s.en];
     return `<div class="sentence-card">
       <div class="sentence-head">
-        <span class="sentence-index" aria-hidden="true">${i + 1}</span>
+        <span class="sentence-index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
         <div class="sentence-main">
           <p class="sentence-en">${escapeHtml(s.en)}</p>
           <p class="sentence-zh zh">${escapeHtml(s.zh)}</p>
@@ -682,7 +681,7 @@ function renderToday() {
 function renderStages() {
   $("#stageList").innerHTML = STAGES.map((s, i) => `
     <div class="stage ${s.current ? "current" : "locked"}">
-      <span class="stage-node" aria-hidden="true">${s.current ? (i + 1) : ICONS.lock}</span>
+      <span class="stage-node" aria-hidden="true">${i + 1}</span>
       <div class="stage-body">
         <div class="stage-head">
           <h3>阶段 ${i + 1} · ${escapeHtml(s.title)}</h3>
