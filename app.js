@@ -393,7 +393,7 @@ function matchScore(target, heard) {
 
 function recognize(item, statusEl, btn) {
   if (!RecognitionCtor) {
-    statusEl.textContent = "这台设备不支持语音识别（iPhone 上很常见）。请用「⏺ 录音」录下自己，播放后和原音对比，再自评。";
+    statusEl.textContent = "这台设备不支持语音识别（iPhone 上很常见）。请用「录音」录下自己，播放后和原音对比，再自评。";
     return;
   }
   const rec = new RecognitionCtor();
@@ -401,7 +401,7 @@ function recognize(item, statusEl, btn) {
   rec.interimResults = false;
   rec.maxAlternatives = 1;
   btn.disabled = true;
-  statusEl.textContent = "🎤 正在听……请大声读出这句英文。";
+  statusEl.textContent = "正在听……请大声读出这句英文。";
   rec.onresult = (e) => {
     const heard = e.results[0][0].transcript;
     const score = matchScore(item.text, heard);
@@ -416,11 +416,11 @@ function recognize(item, statusEl, btn) {
   };
   rec.onerror = (e) => {
     statusEl.textContent = e.error === "not-allowed"
-      ? "麦克风权限被拒绝。请在浏览器设置里允许麦克风，或改用「⏺ 录音」。"
-      : "没听清（" + e.error + "）。请到安静一点的地方再试，或改用「⏺ 录音」。";
+      ? "麦克风权限被拒绝。请在浏览器设置里允许麦克风，或改用「录音」。"
+      : "没听清（" + e.error + "）。请到安静一点的地方再试，或改用「录音」。";
   };
   rec.onend = () => { btn.disabled = false; };
-  try { rec.start(); } catch (err) { btn.disabled = false; statusEl.textContent = "语音识别启动失败，请改用「⏺ 录音」。"; }
+  try { rec.start(); } catch (err) { btn.disabled = false; statusEl.textContent = "语音识别启动失败，请改用「录音」。"; }
 }
 
 /* ---------------- 录音（MediaRecorder 兜底） ---------------- */
@@ -458,14 +458,14 @@ async function toggleRecord(item, cardEl, btn, statusEl) {
       cardEl.appendChild(audio);
     }
     audio.src = url;
-    btn.textContent = "⏺ 录音";
-    statusEl.textContent = "录好了。点播放听听自己，再点「🔊 原音」对比，然后自评。";
+    btn.innerHTML = '<span class="rec-dot" aria-hidden="true"></span>录音';
+    statusEl.textContent = "录好了。点播放听听自己，再点「原音」对比，然后自评。";
     if (recordStream) recordStream.getTracks().forEach((t) => t.stop());
     recorder = null;
   };
   recorder.start();
-  btn.textContent = "⏹ 停止录音";
-  statusEl.textContent = "🔴 录音中……读完这句后点「停止录音」。";
+  btn.innerHTML = '<span class="rec-dot rec-dot-live" aria-hidden="true"></span>停止录音';
+  statusEl.textContent = "录音中……读完这句后点「停止录音」。";
 }
 
 /* ---------------- 复习本 ---------------- */
@@ -489,21 +489,30 @@ function removeFromReviewByText(text) {
   updateStats();
 }
 
+/* ---------------- 界面图标（内联 SVG，离线可用） ---------------- */
+const ICONS = {
+  speaker: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  slow: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9.5V13l2.6 1.8M9.5 3h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+};
+
 /* ---------------- 练习控件（核心句 & 复习本共用） ---------------- */
 function practiceControlsHtml(itemId, withRating) {
   const rating = withRating ? `
     <div class="rating-row" role="group" aria-label="自评">
       <span class="rating-label">自评：</span>
-      <button type="button" class="rate-btn" data-action="rate" data-item="${itemId}" data-rate="again">😖 还不行</button>
-      <button type="button" class="rate-btn" data-action="rate" data-item="${itemId}" data-rate="ok">😐 差不多</button>
-      <button type="button" class="rate-btn" data-action="rate" data-item="${itemId}" data-rate="good">😊 很熟练</button>
+      <button type="button" class="rate-btn" data-action="rate" data-item="${itemId}" data-rate="again">还不行</button>
+      <button type="button" class="rate-btn" data-action="rate" data-item="${itemId}" data-rate="ok">差不多</button>
+      <button type="button" class="rate-btn" data-action="rate" data-item="${itemId}" data-rate="good">很熟练</button>
     </div>` : "";
   return `
     <div class="practice-row">
-      <button type="button" class="btn btn-ghost btn-small" data-action="speak" data-item="${itemId}" aria-label="播放原音">🔊 原音</button>
-      <button type="button" class="btn btn-ghost btn-small" data-action="speak-slow" data-item="${itemId}" aria-label="慢速播放">🐢 慢速</button>
-      <button type="button" class="btn btn-primary btn-small" data-action="recognize" data-item="${itemId}">🎤 跟读检测</button>
-      <button type="button" class="btn btn-ghost btn-small" data-action="record" data-item="${itemId}">⏺ 录音</button>
+      <button type="button" class="btn btn-soft btn-small" data-action="speak" data-item="${itemId}" aria-label="播放原音">${ICONS.speaker}<span>原音</span></button>
+      <button type="button" class="btn btn-soft btn-small" data-action="speak-slow" data-item="${itemId}" aria-label="慢速播放">${ICONS.slow}<span>慢速</span></button>
+      <button type="button" class="btn btn-primary btn-small" data-action="recognize" data-item="${itemId}">${ICONS.mic}<span>跟读检测</span></button>
+      <button type="button" class="btn btn-soft btn-small" data-action="record" data-item="${itemId}"><span class="rec-dot" aria-hidden="true"></span><span>录音</span></button>
     </div>
     <p class="practice-status" role="status"></p>
     ${rating}`;
@@ -547,7 +556,7 @@ document.addEventListener("click", (e) => {
 function renderDaySelector() {
   $("#daySelector").innerHTML = WEEK1.map((d) => `
     <button type="button" class="day-btn ${d.id === state.selectedDay ? "active" : ""} ${isDayComplete(d.id) ? "done" : ""}"
-      data-day="${d.id}" aria-pressed="${d.id === state.selectedDay}">${d.label}<br><small>${escapeHtml(d.title)}</small></button>
+      data-day="${d.id}" aria-pressed="${d.id === state.selectedDay}"><span class="day-btn-top">${d.label}${isDayComplete(d.id) ? '<span class="day-check">' + ICONS.check + '</span>' : ''}</span><small>${escapeHtml(d.title)}</small></button>
   `).join("");
   $$("#daySelector .day-btn").forEach((b) => b.addEventListener("click", () => {
     state.selectedDay = b.dataset.day;
@@ -586,7 +595,7 @@ function renderDayProgress() {
   const pct = Math.round((done / all.length) * 100);
   $("#dayProgressBar").style.width = pct + "%";
   $("#dayProgressText").textContent = isDayComplete(day.id)
-    ? `${day.label} 全部完成 🎉 明天继续下一天。`
+    ? `${day.label} 全部完成，明天继续下一天。`
     : `今日进度：${done} / ${all.length} 个任务（自主 60 分钟 + AI 语音 30 分钟）`;
 }
 
@@ -602,9 +611,11 @@ function renderToday() {
   $("#wordGrid").innerHTML = day.words.map((w) => {
     const id = registerItem(w.en.replace(" / ", ", "), w.zh, day.label);
     return `<div class="word-card">
-      <div class="word-en">${escapeHtml(w.en)}</div>
-      <div class="word-zh zh">${escapeHtml(w.zh)}</div>
-      <button type="button" class="btn btn-ghost btn-small" data-action="speak" data-item="${id}" aria-label="听 ${escapeHtml(w.en)} 的发音">🔊 听发音</button>
+      <div class="word-main">
+        <div class="word-en">${escapeHtml(w.en)}</div>
+        <div class="word-zh zh">${escapeHtml(w.zh)}</div>
+      </div>
+      <button type="button" class="icon-btn" data-action="speak" data-item="${id}" aria-label="听 ${escapeHtml(w.en)} 的发音">${ICONS.speaker}</button>
     </div>`;
   }).join("");
 
@@ -612,19 +623,26 @@ function renderToday() {
     const id = registerItem(s.en, s.zh, day.label);
     const saved = state.ratings[s.en];
     return `<div class="sentence-card">
-      <p class="sentence-en">${i + 1}. ${escapeHtml(s.en)}</p>
-      <p class="sentence-zh zh">${escapeHtml(s.zh)}</p>
-      ${s.tip ? `<p class="sentence-tip zh">💡 ${escapeHtml(s.tip)}</p>` : ""}
+      <div class="sentence-head">
+        <span class="sentence-index" aria-hidden="true">${i + 1}</span>
+        <div class="sentence-main">
+          <p class="sentence-en">${escapeHtml(s.en)}</p>
+          <p class="sentence-zh zh">${escapeHtml(s.zh)}</p>
+        </div>
+      </div>
+      ${s.tip ? `<p class="sentence-tip zh"><span class="tip-label">发音提示</span>${escapeHtml(s.tip)}</p>` : ""}
       ${practiceControlsHtml(id, true)}
-      ${saved ? `<p class="muted small">上次自评：${{ again: "😖 还不行", ok: "😐 差不多", good: "😊 很熟练" }[saved]}</p>` : ""}
+      ${saved ? `<p class="saved-rating">上次自评 · ${{ again: "还不行", ok: "差不多", good: "很熟练" }[saved]}</p>` : ""}
     </div>`;
   }).join("");
 
   $("#shadowingList").innerHTML = day.shadowing.map((line) => {
     const id = registerItem(line, "", day.label);
-    return `<li class="shadow-item">${escapeHtml(line)}
-      <button type="button" class="btn btn-ghost btn-small" data-action="speak" data-item="${id}" aria-label="播放">🔊</button>
-      <button type="button" class="btn btn-ghost btn-small" data-action="speak-slow" data-item="${id}" aria-label="慢速播放">🐢</button>
+    return `<li class="shadow-item"><span class="shadow-text">${escapeHtml(line)}</span>
+      <span class="shadow-actions">
+        <button type="button" class="icon-btn" data-action="speak" data-item="${id}" aria-label="播放 ${escapeHtml(line)}">${ICONS.speaker}</button>
+        <button type="button" class="icon-btn icon-btn-quiet" data-action="speak-slow" data-item="${id}" aria-label="慢速播放 ${escapeHtml(line)}">${ICONS.slow}</button>
+      </span>
     </li>`;
   }).join("");
 
@@ -633,8 +651,8 @@ function renderToday() {
       <p class="drill-pattern">${escapeHtml(d.pattern)} <span class="zh small">${escapeHtml(d.zh)}</span></p>
       ${d.examples.map((ex) => {
         const id = registerItem(ex, "", day.label);
-        return `<p class="drill-examples">${escapeHtml(ex)}
-          <button type="button" class="btn btn-ghost btn-small" data-action="speak" data-item="${id}" aria-label="播放例句">🔊</button></p>`;
+        return `<p class="drill-examples"><span>${escapeHtml(ex)}</span>
+          <button type="button" class="icon-btn icon-btn-quiet" data-action="speak" data-item="${id}" aria-label="播放例句 ${escapeHtml(ex)}">${ICONS.speaker}</button></p>`;
       }).join("")}
     </div>`).join("");
 
@@ -645,12 +663,14 @@ function renderToday() {
 
   $("#roleplayList").innerHTML = day.roleplay.map((line) => {
     const id = registerItem(line.en, line.zh, day.label);
-    return `<div class="roleplay-line">
+    return `<div class="roleplay-line ${line.speaker === "B" ? "is-b" : "is-a"}">
       <span class="speaker ${line.speaker === "B" ? "b" : ""}" aria-label="角色 ${line.speaker}">${line.speaker}</span>
-      <div class="roleplay-text">
-        <p><strong>${escapeHtml(line.en)}</strong>
-          <button type="button" class="btn btn-ghost btn-small" data-action="speak" data-item="${id}" aria-label="播放这句">🔊</button></p>
-        <p class="zh small">${escapeHtml(line.zh)}</p>
+      <div class="roleplay-bubble">
+        <div class="roleplay-row">
+          <p class="roleplay-en">${escapeHtml(line.en)}</p>
+          <button type="button" class="icon-btn icon-btn-quiet" data-action="speak" data-item="${id}" aria-label="播放这句">${ICONS.speaker}</button>
+        </div>
+        <p class="zh small roleplay-zh">${escapeHtml(line.zh)}</p>
       </div>
     </div>`;
   }).join("");
@@ -662,11 +682,18 @@ function renderToday() {
 function renderStages() {
   $("#stageList").innerHTML = STAGES.map((s, i) => `
     <div class="stage ${s.current ? "current" : "locked"}">
-      <h3>${s.current ? "▶️" : "🔒"} 阶段 ${i + 1} · ${escapeHtml(s.weeks)}：${escapeHtml(s.title)}</h3>
-      <p class="muted">${escapeHtml(s.topics)}</p>
-      <p class="gate">${s.current
-        ? "进行中：第 1 周课程已开放，第 2 周会根据你的薄弱点加入。"
-        : "阶段检测过关后解锁；课程会根据你的错误逐周生成。"}</p>
+      <span class="stage-node" aria-hidden="true">${s.current ? (i + 1) : ICONS.lock}</span>
+      <div class="stage-body">
+        <div class="stage-head">
+          <h3>阶段 ${i + 1} · ${escapeHtml(s.title)}</h3>
+          <span class="stage-status ${s.current ? "is-current" : ""}">${s.current ? "进行中" : "未解锁"}</span>
+        </div>
+        <p class="stage-weeks">${escapeHtml(s.weeks)}</p>
+        <p class="muted stage-topics">${escapeHtml(s.topics)}</p>
+        <p class="gate">${s.current
+          ? "第 1 周课程已开放，第 2 周会根据你的薄弱点加入。"
+          : "阶段检测过关后解锁；课程会根据你的错误逐周生成。"}</p>
+      </div>
     </div>`).join("");
 }
 
@@ -682,7 +709,7 @@ function renderReview() {
       <p class="muted small">来源：${escapeHtml(r.dayLabel || "")} · ${escapeHtml(r.reason || "")}</p>
       ${practiceControlsHtml(id, false)}
       <div class="practice-row">
-        <button type="button" class="btn btn-primary btn-small" data-action="mastered" data-item="${id}">✅ 已掌握，移出复习本</button>
+        <button type="button" class="btn btn-primary btn-small" data-action="mastered" data-item="${id}">${ICONS.check}<span>已掌握，移出复习本</span></button>
       </div>
     </div>`;
   }).join("");
@@ -817,7 +844,7 @@ $("#copySummaryBtn").addEventListener("click", async () => {
   const status = $("#copyStatus");
   try {
     await navigator.clipboard.writeText(text);
-    status.textContent = "✅ 已复制。打开 Muse 对话，粘贴发送，然后发送你的语音开始带教。";
+    status.textContent = "已复制。打开 Muse 对话，粘贴发送，然后发送你的语音开始带教。";
   } catch (e) {
     const ta = document.createElement("textarea");
     ta.value = text;
@@ -826,7 +853,7 @@ $("#copySummaryBtn").addEventListener("click", async () => {
     ta.select();
     try {
       document.execCommand("copy");
-      status.textContent = "✅ 已复制。打开 Muse 对话，粘贴发送，然后发送你的语音开始带教。";
+      status.textContent = "已复制。打开 Muse 对话，粘贴发送，然后发送你的语音开始带教。";
     } catch (err) {
       status.textContent = "复制失败，请长按下方文字手动复制：";
       const pre = document.createElement("pre");
@@ -846,7 +873,7 @@ $("#exportBtn").addEventListener("click", () => {
   a.download = "english-speaking-progress.json";
   a.click();
   URL.revokeObjectURL(a.href);
-  $("#dataStatus").textContent = "✅ 进度已导出。在另一台设备上用「导入进度」打开这个文件即可。";
+  $("#dataStatus").textContent = "进度已导出。在另一台设备上用「导入进度」打开这个文件即可。";
 });
 
 $("#importInput").addEventListener("change", (e) => {
@@ -858,9 +885,9 @@ $("#importInput").addEventListener("change", (e) => {
     state = Object.assign(defaultState(), data);
     saveState();
     renderToday(); renderReview(); updateStats();
-    $("#dataStatus").textContent = "✅ 进度导入成功。";
+    $("#dataStatus").textContent = "进度导入成功。";
   }).catch(() => {
-    $("#dataStatus").textContent = "❌ 导入失败：这不是有效的进度文件。";
+    $("#dataStatus").textContent = "导入失败：这不是有效的进度文件。";
   });
   e.target.value = "";
 });

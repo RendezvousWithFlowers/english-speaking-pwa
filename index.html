@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>英语口语 12 周 · English Speaking</title>
   <meta name="description" content="成人零基础日常英语口语：12 周计划，每天 60 分钟自主学习 + 30 分钟 AI 语音带教。">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#0b3b36">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -19,68 +19,108 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <img src="icons/icon.svg" alt="" width="44" height="44">
-        <div>
-          <h1>英语口语 12 周</h1>
+        <span class="brand-mark"><img src="icons/icon.svg" alt="" width="40" height="40"></span>
+        <div class="brand-text">
+          <h1>英语口语 <span class="brand-en">12 Weeks</span></h1>
           <p>零基础 · 日常口语 · 每天 90 分钟</p>
         </div>
       </div>
-      <button id="installBtn" class="btn btn-light hidden" type="button">安装到桌面</button>
+      <button id="installBtn" class="btn btn-install hidden" type="button">安装到桌面</button>
     </div>
     <nav class="tabs" aria-label="主导航">
-      <button class="tab active" type="button" data-view="today" aria-pressed="true">今日学习</button>
-      <button class="tab" type="button" data-view="map" aria-pressed="false">12 周地图</button>
-      <button class="tab" type="button" data-view="review" aria-pressed="false">复习本 <span id="reviewBadge" class="badge hidden">0</span></button>
-      <button class="tab" type="button" data-view="me" aria-pressed="false">我的进度</button>
+      <button class="tab active" type="button" data-view="today" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 21.5v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>今日</span>
+      </button>
+      <button class="tab" type="button" data-view="map" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>地图</span>
+      </button>
+      <button class="tab" type="button" data-view="review" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C10 3.8 7.2 3.2 4 3.6v15.8c3.2-.4 6 .2 8 1.9 2-1.7 4.8-2.3 8-1.9V3.6c-3.2-.4-6 .2-8 1.9zM12 5.5v15.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>复习</span>
+        <span id="reviewBadge" class="badge hidden">0</span>
+      </button>
+      <button class="tab" type="button" data-view="me" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>我的</span>
+      </button>
     </nav>
   </header>
 
   <main class="container">
     <!-- iOS install help: shown prominently on iPhone/iPad Safari when not installed -->
-    <section id="iosInstall" class="card install-card hidden" aria-label="iPhone 安装说明">
-      <h2>📱 把它装到 iPhone 桌面</h2>
+    <section id="iosInstall" class="install-card hidden" aria-label="iPhone 安装说明">
+      <div class="install-head">
+        <span class="install-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v6.5A1.5 1.5 0 0 0 6.5 21h11A1.5 1.5 0 0 0 19 19.5V13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <p class="eyebrow">Install the app</p>
+          <h2>装到 iPhone 桌面</h2>
+        </div>
+      </div>
       <ol class="install-steps">
         <li>用 <strong>Safari</strong> 打开本页（不要用微信等 App 内置浏览器）</li>
-        <li>点屏幕下方（或上方）的 <strong>分享</strong> 按钮 <span aria-hidden="true">⎋</span></li>
+        <li>点屏幕下方（或上方）的 <strong>分享</strong> 按钮</li>
         <li>向下滑动，点 <strong>“添加到主屏幕”</strong></li>
         <li>点右上角 <strong>“添加”</strong>，桌面就会出现「英语口语」图标</li>
       </ol>
-      <p class="muted">装好后从桌面图标打开，就像一个 App 一样全屏使用，课程还能离线打开。</p>
-      <button id="iosInstallDismiss" class="btn btn-ghost" type="button">知道了，先不装</button>
+      <p class="install-note">装好后从桌面图标打开，就像一个 App 一样全屏使用，课程还能离线打开。</p>
+      <button id="iosInstallDismiss" class="btn btn-on-dark" type="button">知道了，先不装</button>
     </section>
 
     <!-- TODAY -->
     <section id="view-today" class="view">
-      <div class="card">
-        <div class="row-between">
-          <h2>第 1 周 · 生存表达</h2>
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow eyebrow-light">Week 1 · Survival English</p>
+            <h2>第 1 周 · 生存表达</h2>
+          </div>
           <label class="switch-label">
             <input type="checkbox" id="chineseToggle" checked>
-            <span>显示中文</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-text">中文</span>
           </label>
         </div>
-        <div id="daySelector" class="day-selector" role="group" aria-label="选择学习日"></div>
         <p id="dayGoal" class="goal"></p>
-        <div class="progress-track" aria-hidden="true"><div id="dayProgressBar" class="progress-bar"></div></div>
-        <p id="dayProgressText" class="muted small"></p>
+        <div id="daySelector" class="day-selector" role="group" aria-label="选择学习日"></div>
+        <div class="hero-progress">
+          <div class="progress-track" aria-hidden="true"><div id="dayProgressBar" class="progress-bar"></div></div>
+          <p id="dayProgressText" class="progress-text"></p>
+        </div>
       </div>
 
       <div class="grid-2">
-        <div class="card">
-          <h3>自主学习 60 分钟</h3>
+        <div class="card plan-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Self study</p>
+              <h3>自主学习</h3>
+            </div>
+            <span class="mins-total">60 分钟</span>
+          </div>
           <ul id="selfChecklist" class="checklist"></ul>
         </div>
-        <div class="card">
-          <h3>AI 语音 30 分钟</h3>
+        <div class="card plan-card plan-card-ai">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">AI voice coach</p>
+              <h3>AI 语音带教</h3>
+            </div>
+            <span class="mins-total mins-total-accent">30 分钟</span>
+          </div>
           <ul id="aiChecklist" class="checklist"></ul>
-          <p class="muted small">AI 带教在 Muse 对话里进行：点下方「复制今日小结」，发给 Muse 并发送语音，它会纠错、示范，再让你重说。</p>
-          <button id="copySummaryBtn" class="btn btn-primary" type="button">复制今日小结发给 Muse</button>
-          <p id="copyStatus" class="muted small" role="status"></p>
+          <p class="muted small ai-note">AI 带教在 Muse 对话里进行：复制今日小结发给 Muse，再发送你的语音，它会纠错、示范，再让你重说。</p>
+          <button id="copySummaryBtn" class="btn btn-accent btn-block" type="button">复制今日小结发给 Muse</button>
+          <p id="copyStatus" class="muted small status-line" role="status"></p>
         </div>
       </div>
 
       <div class="card timer-card">
-        <h3>专注计时器</h3>
+        <p class="eyebrow eyebrow-light">Focus timer</p>
+        <h3 class="timer-title">专注计时器</h3>
         <div id="timerDisplay" class="timer-display" aria-live="off">15:00</div>
         <div class="timer-presets" role="group" aria-label="计时时长">
           <button class="chip" type="button" data-minutes="5">5 分钟</button>
@@ -88,110 +128,169 @@
           <button class="chip" type="button" data-minutes="15">15 分钟</button>
           <button class="chip" type="button" data-minutes="25">25 分钟</button>
         </div>
-        <div class="row-gap">
-          <button id="timerToggle" class="btn btn-primary" type="button">开始</button>
-          <button id="timerReset" class="btn btn-ghost" type="button">重置</button>
+        <div class="row-gap timer-actions">
+          <button id="timerToggle" class="btn btn-accent" type="button">开始</button>
+          <button id="timerReset" class="btn btn-on-dark" type="button">重置</button>
         </div>
       </div>
 
       <div class="card">
-        <h3>今日单词 <span class="muted small">（点 🔊 听发音）</span></h3>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Vocabulary</p>
+            <h3>今日单词</h3>
+          </div>
+          <span class="section-hint">点喇叭听发音</span>
+        </div>
         <div id="wordGrid" class="word-grid"></div>
       </div>
 
-      <div class="card">
-        <h3>核心句型（5 句）</h3>
-        <p class="muted small">先听，再跟读。能用语音识别就点「🎤 跟读检测」；不能用时点「⏺ 录音」录下自己，和原音对比，再自评。</p>
+      <div class="card card-flush">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Core sentences</p>
+            <h3>核心句型</h3>
+          </div>
+          <span class="section-hint">共 5 句</span>
+        </div>
+        <p class="muted small section-desc">先听，再跟读。能用语音识别就点「跟读检测」；不能用时点「录音」录下自己，和原音对比，再自评。</p>
         <div id="sentenceList"></div>
       </div>
 
       <div class="card">
-        <h3>听力与影子跟读</h3>
-        <p class="muted small">播放后立刻小声跟着说，像影子一样贴着原音。先慢速，再正常速度。</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Shadowing</p>
+            <h3>听力与影子跟读</h3>
+          </div>
+        </div>
+        <p class="muted small section-desc">播放后立刻小声跟着说，像影子一样贴着原音。先慢速，再正常速度。</p>
         <ol id="shadowingList" class="shadow-list"></ol>
       </div>
 
       <div class="card">
-        <h3>句型替换练习</h3>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Drills</p>
+            <h3>句型替换练习</h3>
+          </div>
+        </div>
         <div id="drillList"></div>
       </div>
 
       <div class="grid-2">
-        <div class="card">
-          <h3>今日小任务（开口说）</h3>
-          <p id="speakingTask"></p>
+        <div class="card task-card">
+          <p class="eyebrow">Speaking task</p>
+          <h3>今日小任务</h3>
+          <p id="speakingTask" class="task-en"></p>
           <p id="speakingTaskZh" class="zh"></p>
         </div>
-        <div class="card">
+        <div class="card task-card">
+          <p class="eyebrow">Free talk</p>
           <h3>自由口语话题</h3>
-          <p id="freeTalk"></p>
+          <p id="freeTalk" class="task-en"></p>
           <p id="freeTalkZh" class="zh"></p>
         </div>
       </div>
 
       <div class="card">
-        <h3>情景对话（角色扮演脚本）</h3>
-        <p class="muted small">和 Muse 语音练习时用这个脚本：Muse 扮演 A，你扮演 B；第二遍交换角色。</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Role play</p>
+            <h3>情景对话</h3>
+          </div>
+        </div>
+        <p class="muted small section-desc">和 Muse 语音练习时用这个脚本：Muse 扮演 A，你扮演 B；第二遍交换角色。</p>
         <div id="roleplayList"></div>
       </div>
     </section>
 
     <!-- MAP -->
     <section id="view-map" class="view hidden">
-      <div class="card">
+      <div class="page-head">
+        <p class="eyebrow">Your journey</p>
         <h2>12 周 · 6 个阶段</h2>
         <p class="muted">每 2 周一个阶段。阶段结束时，由 AI 用语音重教你的薄弱点并检测；过关后再进入下一阶段。后续课程会根据你的错误逐周加入。</p>
-        <div id="stageList"></div>
       </div>
+      <div id="stageList" class="stage-timeline"></div>
     </section>
 
     <!-- REVIEW -->
     <section id="view-review" class="view hidden">
-      <div class="card">
-        <h2>复习本（薄弱点）</h2>
+      <div class="page-head">
+        <p class="eyebrow">Review</p>
+        <h2>复习本</h2>
         <p class="muted">自评「还不行」或跟读检测分数低的句子会自动收进来。每天先复习这里，再学新内容。</p>
-        <div id="reviewList"></div>
-        <p id="reviewEmpty" class="muted">暂时没有薄弱点。学完今天的核心句后，这里会自动收集需要再练的句子。</p>
+      </div>
+      <div id="reviewList"></div>
+      <div id="reviewEmpty" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="empty-title">暂时没有薄弱点</p>
+        <p class="muted small">学完今天的核心句后，这里会自动收集需要再练的句子。</p>
       </div>
     </section>
 
     <!-- ME -->
     <section id="view-me" class="view hidden">
-      <div class="card">
+      <div class="page-head">
+        <p class="eyebrow">Progress</p>
         <h2>我的进度</h2>
-        <div class="stats">
-          <div class="stat"><span id="statDays" class="stat-num">0</span><span>完成天数</span></div>
-          <div class="stat"><span id="statTasks" class="stat-num">0</span><span>完成任务</span></div>
-          <div class="stat"><span id="statReview" class="stat-num">0</span><span>待复习</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span id="statDays" class="stat-num">0</span><span class="stat-label">完成天数</span></div>
+        <div class="stat"><span id="statTasks" class="stat-num">0</span><span class="stat-label">完成任务</span></div>
+        <div class="stat"><span id="statReview" class="stat-num">0</span><span class="stat-label">待复习</span></div>
+      </div>
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Your data</p>
+            <h3>进度数据</h3>
+          </div>
         </div>
-        <p class="muted small">进度保存在这台设备的浏览器里。换手机或电脑时，用下面的导出 / 导入搬过去。</p>
+        <p class="muted small section-desc">进度保存在这台设备的浏览器里。换手机或电脑时，用下面的导出 / 导入搬过去。</p>
         <div class="row-gap wrap">
-          <button id="exportBtn" class="btn btn-primary" type="button">导出进度（JSON）</button>
+          <button id="exportBtn" class="btn btn-primary" type="button">导出进度</button>
           <label class="btn btn-ghost file-label">
             导入进度
             <input id="importInput" type="file" accept="application/json,.json" class="visually-hidden">
           </label>
           <button id="resetBtn" class="btn btn-danger" type="button">重置进度</button>
         </div>
-        <p id="dataStatus" class="muted small" role="status"></p>
+        <p id="dataStatus" class="muted small status-line" role="status"></p>
       </div>
 
       <div class="card">
-        <h3>安装到手机桌面</h3>
-        <p><strong>iPhone（Safari）：</strong>点「分享」→ 向下滑动 →「添加到主屏幕」→「添加」。</p>
-        <p><strong>Android（Chrome）：</strong>点浏览器菜单「⋮」→「安装应用」或「添加到主屏幕」；如果页面顶部出现「安装到桌面」按钮，点它也可以。</p>
-        <p><strong>电脑（Chrome / Edge）：</strong>点地址栏右侧的安装图标，或菜单里的「安装应用」。</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Install</p>
+            <h3>安装到手机桌面</h3>
+          </div>
+        </div>
+        <div class="install-rows">
+          <p><strong>iPhone（Safari）</strong><span>点「分享」→ 向下滑动 →「添加到主屏幕」→「添加」。</span></p>
+          <p><strong>Android（Chrome）</strong><span>点浏览器菜单 →「安装应用」或「添加到主屏幕」；如果页面顶部出现「安装到桌面」按钮，点它也可以。</span></p>
+          <p><strong>电脑（Chrome / Edge）</strong><span>点地址栏右侧的安装图标，或菜单里的「安装应用」。</span></p>
+        </div>
       </div>
 
       <div class="card">
-        <h3>关于 AI 语音带教</h3>
-        <p class="muted">这个 PWA 负责课程、跟读、录音和进度；真正的 AI 纠错与自由口语陪练在 Muse 对话里完成。每天学完后，复制「今日小结」发给 Muse，再发送你的语音，它会按结构化带教 → 情景对话 → 自由口语的顺序陪你练 30 分钟。</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">About</p>
+            <h3>关于 AI 语音带教</h3>
+          </div>
+        </div>
+        <p class="muted about-text">这个 PWA 负责课程、跟读、录音和进度；真正的 AI 纠错与自由口语陪练在 Muse 对话里完成。每天学完后，复制「今日小结」发给 Muse，再发送你的语音，它会按结构化带教 → 情景对话 → 自由口语的顺序陪你练 30 分钟。</p>
       </div>
     </section>
   </main>
 
   <footer class="app-footer">
-    <p>每天开口说一点点 · Speak a little every day.</p>
+    <p>每天开口说一点点</p>
+    <p class="footer-en">Speak a little every day.</p>
   </footer>
 
   <script src="app.js"></script>
